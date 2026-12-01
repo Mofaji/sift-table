@@ -2,24 +2,83 @@
 
 A Power BI custom visual: a table with a filter under every column header.
 
-Pick values in a header and Sift Table sends a real report filter to Power BI, the way a slicer does. Other visuals on the page follow it, and bookmarks capture it.
+Pick values in a header, or click a row, and Sift Table sends a real report filter to Power BI, the way a slicer does. Other visuals on the page follow it, and bookmarks capture it.
+
+**Current version: 1.1.0** · [Download SiftTable.pbiviz](SiftTable.pbiviz) · [Releases](https://github.com/Mofaji/sift-table/releases)
+
+![Sift Table with the Region filter open under its header](images/header-filters.png)
+
+## Contents
+
+- [What is new in 1.1.0](#what-is-new-in-110)
+- [What is in this repository](#what-is-in-this-repository)
+- [Use it in your report](#use-it-in-your-report)
+- [Try the demo report](#try-the-demo-report)
+- [Features](#features)
+- [Format pane](#format-pane)
+- [Security](#security)
+- [Good to know](#good-to-know)
+- [Tested](#tested)
+
+## What is new in 1.1.0
+
+### Fixed
+
+- **Clicking a row now filters the other visuals.** In 1.0.x the row turned green and nothing else changed. Power BI treats any visual that can send report filters as a slicer, and ignores row selections from it without an error. Row clicks now go out as report filters, the same way the header filters do.
+- **Date filters no longer slip by a day.** In time zones east of UTC, a date filter could move back one day after Power BI confirmed it.
+- **Date Hierarchy fields no longer break the other filters.** A level such as Year or Month cannot filter the report from a custom visual, so it now stays in the table.
+- **A row selection stays on the right row** after a refresh. It follows the row's values, not its position.
+- **A filter left behind by a removed column** is cleared.
+
+### New
+
+- **Each reader keeps their own layout.** In reading view, column widths, order, hidden columns, sort, grouping and frozen columns are remembered for that reader. **Reset my layout** goes back to the author's.
+- **Excel export** next to CSV, with real numbers and dates.
+- **Wrap values** on text columns. Each row grows to fit its text.
+- **Conditional rules** for background and text colour, by value or from another field.
+- **Right-click a row** for Power BI's menu with that row as context, including drillthrough.
+
+### Before you upgrade
+
+- A row click now filters the report, which existing reports did not do. Switch it off in **Format > Interactions > Row click filters the report**.
+- Import the new file over the old visual. Your settings stay.
+- Coming from the community fork (1.0.0.9 to 1.0.0.14)? Word wrap and conditional rule settings use the same names, so they should carry over. Try it on a copy of the report first.
+
+## What is in this repository
+
+| File | What it is |
+| --- | --- |
+| `SiftTable.pbiviz` | The visual. Import this into your own report |
+| `SiftTable.pbip` | The demo report. Open this in Power BI Desktop |
+| `SiftTable.Report/` | The demo report pages, with the visual already inside |
+| `SiftTable.SemanticModel/` | The demo model: 1,200 fake orders, stored in the model |
+| `images/` | The screenshots on this page |
 
 ## Use it in your report
 
 1. Download [`SiftTable.pbiviz`](SiftTable.pbiviz).
 2. In Power BI Desktop, open the Visualizations pane, select **...** > **Import a visual from a file**, and pick the file.
 3. Add Sift Table to a page and drag columns and measures into **Columns**, left to right.
-4. Shape it in the Format pane: **Style**, **Filters and search**, **Column layout**, **Totals and grouping** and **Specific column**.
+4. Shape it in the Format pane: **Style**, **Filters and search**, **Column layout**, **Totals and grouping**, **Interactions** and **Specific column**.
 
 ## Try the demo report
 
 1. Download or clone this repository.
 2. Open `SiftTable.pbip` in a recent version of Power BI Desktop. The visual is already inside the report.
-3. Select **Refresh** once. The 1,200 fake orders are stored in the model, so there is no data source to connect.
+3. Select **Refresh** once. The data is stored in the model, so there is no data source to connect.
 
-The demo is one page, **Live demo**, with the table on the whole canvas. Product opens a product page, Status is coloured by a measure, and Delivery Days shows traffic lights.
+The demo is one page, **Live demo**, with the table on the whole canvas. Product opens a product page, Status is coloured by a measure, and Delivery Days shows traffic lights. To see row clicks at work, add a card or a chart to the page and click a row.
 
 ## Features
+
+### Row click
+
+![Two selected rows in Sift Table filter a native table, a chart and two cards](images/row-click.png)
+
+- **Click a row** to filter every other visual by it. **Ctrl+click** adds rows. Click the row again, or the x on the **Selected** chip, to clear.
+- The filter uses every model column in the table, so it means that exact row. When hidden columns are combined away, it uses the columns you see.
+- Bookmarks and the saved report bring the selection back.
+- A second Sift Table on the page follows it too, and so do visuals such as Power Apps that take their rows from Power BI.
 
 ### Filters
 
@@ -38,6 +97,7 @@ The demo is one page, **Live demo**, with the table on the whole canvas. Product
 ### Table
 
 - Sort, resize (double-click to fit), move, freeze and hide columns.
+- **Each reader keeps their own layout** in reading view. An author's changes in edit mode are saved in the report and are everyone's starting point.
 - Hiding a column combines rows on the visible ones, the way the native table regroups when a field is removed. The totals row stays exact. A measure re-totalled outside the model is marked `≈`. Switch it off in **Column layout**.
 - Group rows with subtotals. Totals row with Sum, Average, Min, Max, Count, Count distinct or None per column.
 - Virtual scrolling or pages. 30,000 rows per load, with Load more or loading everything automatically. Search, sort order and value lists are worked out once per data load, so large tables stay responsive.
@@ -46,34 +106,63 @@ The demo is one page, **Live demo**, with the table on the whole canvas. Product
 
 - The model's format strings, or a per-column override.
 - Data bars, conditional colour (higher or lower is better), and icons: arrows, traffic lights, or up / down by sign.
+- **Conditional rules** for background and text: equals, greater than, contains, starts with, is blank and more. Two rules each; the first match wins. A rule can look at this column or another one. Values read as `1000`, `75%`, `2026-03-01` or text.
 - **Colour from a field**: a measure returns a hex code such as `#0F8F4F`, shown as text colour, background or a pill. This works like fx **Field value**, on text columns too.
 - **Link from a field**: show one value and open another. A cell shows "@user" and opens the profile URL from a field you keep hidden.
+- **Wrap values**: long text runs over several lines and the row grows to fit.
 
 ### Style and output
 
 - Presets Mint, Slate, Paper, Night and High contrast. Follows Windows high-contrast mode.
 - **Interface size**: the toolbar, filters and menus follow the values text size, or a fixed 100–250%, so they stay readable on 4K canvases.
-- Export CSV, Copy rows, and row selection that cross-highlights the report.
+- Export to **Excel** or CSV, and Copy rows. Each takes the selected rows, or every row the filters leave.
+
+## Format pane
+
+| Card | What you set |
+| --- | --- |
+| Style | Preset, accent, density, interface size |
+| Column headers, Values, Gridlines and border | Text sizes, colours, alternating rows, lines |
+| Column layout | Frozen columns, fit and stretch, scroll or pages, combining rows, **Remember each reader's layout**, **Reader layout name** |
+| Filters and search | Filter row, sending filters to the report, search box, chips, counts, number filter type |
+| Totals and grouping | Totals row and label, group by, start collapsed |
+| Interactions | **Row click filters the report**, **Export Excel button**, Export CSV, Copy rows, the `{ }` panel, load all rows |
+| Specific column | Per column: filter, total, alignment, number format, data bar, conditional colour, icons, **background and text rules**, colour and link from a field, **wrap values**, width |
 
 ## Security
 
 - **No network access.** The visual makes no requests of its own and does not ask for the WebAccess privilege. Nothing loads from outside the report.
-- **One optional privilege**, `ExportContent`, for Export CSV. If your Power BI admin switches exports off, the visual says so.
+- **Two optional privileges.** `ExportContent` is for Excel and CSV export. `LocalStorage` is for each reader's layout. If your Power BI admin switches either off, the rest of the visual still works.
+- **What is stored for a reader:** column names, widths, order, hidden columns, sort, grouping and frozen columns. No data values and no filters.
 - **No HTML injection.** The visual builds its DOM with `createElement` and `textContent` only: no `innerHTML`, `eval` or dynamic code.
 - **Links** open only `http://` and `https://` addresses, through Power BI's own `launchUrl`. **Colours** from a field must be hex codes; anything else is ignored.
-- **Exports are safe to open in Excel.** Text that starts like a formula (`=`, `+`, `-`, `@`) gets a leading `'`, so a cell such as `=HYPERLINK(...)` stays text.
-- **Layout is saved in the report**, in the visual's own properties, not in browser storage.
+- **Exports are safe to open in Excel.** In CSV and copied rows, text that starts like a formula (`=`, `+`, `-`, `@`) gets a leading `'`. In the Excel file it is stored as text, which Excel does not evaluate.
 
 ## Good to know
 
-- Only model columns can filter the report. A filter on a measure narrows the table only.
-- Cells follow the model's format, so a `$#,0` column shows each row rounded. The totals row, Copy rows and Export CSV all use the exact values, so a SUM in Excel matches the totals row. Copied and exported numbers come through plain, such as `0.437` for 44%.
+- Only model columns can filter the report. A filter on a measure narrows the table only, and so does a row click in a table that has only measures.
+- Other visuals are **filtered**, not dimmed. Power BI offers no highlight from a visual that acts as a slicer.
+- A row selection saved with the report stays applied, like a slicer selection. Clear it before you publish.
+- Changing a header filter, or hiding or showing a column, clears the row selection.
+- A table with a single Yes/No column restores a bookmarked row selection as a header filter. The report is filtered the same way.
+- **Reader layout** needs a signed-in reader and the tenant setting for custom visual local storage. It lives in that browser, Power BI removes it 29 days after the last change, and it does not apply to PDF or PowerPoint export. Without it, a reader's changes last for the visit. Two tables with the same columns share a layout unless you give them different names in **Reader layout name**.
+- Cells follow the model's format, so a `$#,0` column shows each row rounded. The totals row, Copy rows and both exports use the exact values, so a SUM in Excel matches the totals row.
+- Exports cover the rows loaded into the table, up to Power BI's 30 MB limit.
 - Set **Total** to None for rates and percentages. A row average is not the rate of the total, so the demo leaves Margin % without one.
 - A date column needs the Date or Date/Time data type to get the date filter. With auto date/time on, pick the plain field, not **Date Hierarchy**.
+- The Power Apps visual takes at most 1,000 records from Power BI.
 - Some organisations block custom visuals that do not come from AppSource. That is an admin setting in the Power BI tenant.
+
+## Tested
+
+- **In Power BI Desktop 2.160, with real clicks:** row click on text, number, date and blank values, Ctrl+click and clearing, a native table, card, chart and second Sift Table following it, header filters together with row clicks, combined rows, bookmarks, save and reopen, word wrap and rules.
+- **Outside Power BI:** the Excel file opened in Excel; reader layout against a simulated host.
+- **Not yet tested in the Power BI service:** reader layout, export, drillthrough and Power Apps. Please [open an issue](https://github.com/Mofaji/sift-table/issues) if something is off.
 
 ## Credits
 
 Built by [faizaan.me](https://faizaan.me) · contact@faizaan.me
+
+Word wrap, conditional rules and Excel export were first added in a community fork, [MrMout06/sift-table](https://github.com/MrMout06/sift-table). They are rebuilt here.
 
 Released under the [MIT License](LICENSE). Includes powerbi-models, powerbi-visuals-api and powerbi-visuals-utils-formattingmodel, © Microsoft Corporation, MIT License.

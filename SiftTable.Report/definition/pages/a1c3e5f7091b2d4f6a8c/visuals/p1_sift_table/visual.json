@@ -402,6 +402,13 @@
                 }
               }
             },
+            "showXlsx": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
             "showCopy": {
               "expr": {
                 "Literal": {
