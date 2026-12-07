@@ -4,12 +4,13 @@ A Power BI custom visual: a table with a filter under every column header.
 
 Pick values in a header, or click a row, and Sift Table sends a real report filter to Power BI, the way a slicer does. Other visuals on the page follow it, and bookmarks capture it.
 
-**Current version: 1.1.0** · [Download SiftTable.pbiviz](SiftTable.pbiviz) · [Releases](https://github.com/Mofaji/sift-table/releases)
+**Current version: 1.2.0** · [Download SiftTable.pbiviz](SiftTable.pbiviz) · [Releases](https://github.com/Mofaji/sift-table/releases)
 
 ![Sift Table with the Region filter open under its header](images/header-filters.png)
 
 ## Contents
 
+- [What is new in 1.2.0](#what-is-new-in-120)
 - [What is new in 1.1.0](#what-is-new-in-110)
 - [What is in this repository](#what-is-in-this-repository)
 - [Use it in your report](#use-it-in-your-report)
@@ -19,6 +20,32 @@ Pick values in a header, or click a row, and Sift Table sends a real report filt
 - [Security](#security)
 - [Good to know](#good-to-know)
 - [Tested](#tested)
+
+## What is new in 1.2.0
+
+![Icons from rules, from a field and from an SVG measure, with a coloured header](images/icons.png)
+
+### Fixed
+
+- **The filter row follows the header colours.** The filter boxes under the headers took the values text colour, so a coloured or dark header got a filter row that did not match. They now use **Column headers > Text colour** and **Background**.
+- **Arrow and traffic-light icons sit on the same line as the value.** They were drawn on a line of their own above it.
+
+### New
+
+- **Custom icons in the rows**, on any column, set in **Specific column > Icons**:
+  - **From a field.** A measure returns the icon: an SVG image (`data:image/svg+xml;utf8,<svg ...>`, the same as SVG KPI measures), a shape name with an optional colour such as `check`, `warn #C98A0B` or `circle #D2453F`, or an emoji or symbol such as `✅` or `▲`.
+  - **Rules.** Up to three rules, each with a condition, one of 14 shapes and a colour. A rule can look at this column or another one, such as a star on Courier when Revenue is 900 or more.
+  - **Icon position:** left of the value, right of the value, or icon only, like the native table. With icon only, the value shows as a tooltip.
+- The Excel button's tooltip now says what it does: **Export to Excel with the current layout**.
+
+### About "Data with current layout"
+
+In Power BI's own **Export data** dialog, *Data with current layout* is greyed out for every custom visual. Power BI offers it only for its native table and matrix, and a custom visual cannot switch it on. Use the **Excel** button in the Sift Table toolbar instead: it exports the visible columns in their order, with the sort, the filters, the number formats and the column widths.
+
+### Before you upgrade
+
+- Import the new file over the old visual. Your settings stay.
+- If you set a header text colour, the filter row now takes it too.
 
 ## What is new in 1.1.0
 
@@ -106,6 +133,7 @@ The demo is one page, **Live demo**, with the table on the whole canvas. Product
 
 - The model's format strings, or a per-column override.
 - Data bars, conditional colour (higher or lower is better), and icons: arrows, traffic lights, or up / down by sign.
+- **Custom icons** on any column: from a field (an SVG measure, a shape name with a colour, or an emoji) or from up to three rules. Left of the value, right of it, or icon only.
 - **Conditional rules** for background and text: equals, greater than, contains, starts with, is blank and more. Two rules each; the first match wins. A rule can look at this column or another one. Values read as `1000`, `75%`, `2026-03-01` or text.
 - **Colour from a field**: a measure returns a hex code such as `#0F8F4F`, shown as text colour, background or a pill. This works like fx **Field value**, on text columns too.
 - **Link from a field**: show one value and open another. A cell shows "@user" and opens the profile URL from a field you keep hidden.
@@ -127,7 +155,7 @@ The demo is one page, **Live demo**, with the table on the whole canvas. Product
 | Filters and search | Filter row, sending filters to the report, search box, chips, counts, number filter type |
 | Totals and grouping | Totals row and label, group by, start collapsed |
 | Interactions | **Row click filters the report**, **Export Excel button**, Export CSV, Copy rows, the `{ }` panel, load all rows |
-| Specific column | Per column: filter, total, alignment, number format, data bar, conditional colour, icons, **background and text rules**, colour and link from a field, **wrap values**, width |
+| Specific column | Per column: filter, total, alignment, number format, data bar, conditional colour, **icons (sets, from a field, or rules; left, right or icon only)**, **background and text rules**, colour and link from a field, **wrap values**, width |
 
 ## Security
 
@@ -135,7 +163,7 @@ The demo is one page, **Live demo**, with the table on the whole canvas. Product
 - **Two optional privileges.** `ExportContent` is for Excel and CSV export. `LocalStorage` is for each reader's layout. If your Power BI admin switches either off, the rest of the visual still works.
 - **What is stored for a reader:** column names, widths, order, hidden columns, sort, grouping and frozen columns. No data values and no filters.
 - **No HTML injection.** The visual builds its DOM with `createElement` and `textContent` only: no `innerHTML`, `eval` or dynamic code.
-- **Links** open only `http://` and `https://` addresses, through Power BI's own `launchUrl`. **Colours** from a field must be hex codes; anything else is ignored.
+- **Links** open only `http://` and `https://` addresses, through Power BI's own `launchUrl`. **Colours** from a field must be hex codes; anything else is ignored. **Icons** from a field are drawn only from image data inside the value (`data:image/...`), a built-in shape name or a short symbol. Image addresses on the web are not loaded.
 - **Exports are safe to open in Excel.** In CSV and copied rows, text that starts like a formula (`=`, `+`, `-`, `@`) gets a leading `'`. In the Excel file it is stored as text, which Excel does not evaluate.
 
 ## Good to know
@@ -148,6 +176,7 @@ The demo is one page, **Live demo**, with the table on the whole canvas. Product
 - **Reader layout** needs a signed-in reader and the tenant setting for custom visual local storage. It lives in that browser, Power BI removes it 29 days after the last change, and it does not apply to PDF or PowerPoint export. Without it, a reader's changes last for the visit. Two tables with the same columns share a layout unless you give them different names in **Reader layout name**.
 - Cells follow the model's format, so a `$#,0` column shows each row rounded. The totals row, Copy rows and both exports use the exact values, so a SUM in Excel matches the totals row.
 - Exports cover the rows loaded into the table, up to Power BI's 30 MB limit.
+- Power BI's own *Export data > Data with current layout* is not available for custom visuals. The Excel button in the toolbar is the current-layout export.
 - Set **Total** to None for rates and percentages. A row average is not the rate of the total, so the demo leaves Margin % without one.
 - A date column needs the Date or Date/Time data type to get the date filter. With auto date/time on, pick the plain field, not **Date Hierarchy**.
 - The Power Apps visual takes at most 1,000 records from Power BI.
@@ -156,6 +185,7 @@ The demo is one page, **Live demo**, with the table on the whole canvas. Product
 ## Tested
 
 - **In Power BI Desktop 2.160, with real clicks:** row click on text, number, date and blank values, Ctrl+click and clearing, a native table, card, chart and second Sift Table following it, header filters together with row clicks, combined rows, bookmarks, save and reopen, word wrap and rules.
+- **1.2.0 in Power BI Desktop 2.160:** filter row colours with a custom header and with the Night preset; icons from rules, from a shape name, from an emoji and from an SVG measure; left, right and icon only; the Format pane options for text and number columns.
 - **Outside Power BI:** the Excel file opened in Excel; reader layout against a simulated host.
 - **Not yet tested in the Power BI service:** reader layout, export, drillthrough and Power Apps. Please [open an issue](https://github.com/Mofaji/sift-table/issues) if something is off.
 
