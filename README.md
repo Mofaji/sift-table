@@ -4,12 +4,13 @@ A Power BI custom visual: a table with a filter under every column header.
 
 Pick values in a header, or click a row, and Sift Table sends a real report filter to Power BI, the way a slicer does. Other visuals on the page follow it, and bookmarks capture it.
 
-**Current version: 1.2.0** · [Download SiftTable.pbiviz](SiftTable.pbiviz) · [Releases](https://github.com/Mofaji/sift-table/releases)
+**Current version: 1.2.1** · [Download SiftTable.pbiviz](SiftTable.pbiviz) · [Releases](https://github.com/Mofaji/sift-table/releases)
 
 ![Sift Table with the Region filter open under its header](images/header-filters.png)
 
 ## Contents
 
+- [What is new in 1.2.1](#what-is-new-in-121)
 - [What is new in 1.2.0](#what-is-new-in-120)
 - [What is new in 1.1.0](#what-is-new-in-110)
 - [What is in this repository](#what-is-in-this-repository)
@@ -20,6 +21,13 @@ Pick values in a header, or click a row, and Sift Table sends a real report filt
 - [Security](#security)
 - [Good to know](#good-to-know)
 - [Tested](#tested)
+
+## What is new in 1.2.1
+
+- **Active filter background.** A filter cell with a filter on keeps the header text colour, but its fill came from the preset, so white header text on a pale fill could not be read. Set the fill in **Column headers > Active filter background**.
+- **Specific column is grouped.** After you pick a column in *Apply settings to*, its settings sit in collapsible groups: **Filter, total and layout**, **Number format and data bar** (number columns), **Icons**, **Colours** and **Links**.
+
+Import the new file over the old visual. Your settings stay.
 
 ## What is new in 1.2.0
 
@@ -150,12 +158,12 @@ The demo is one page, **Live demo**, with the table on the whole canvas. Product
 | Card | What you set |
 | --- | --- |
 | Style | Preset, accent, density, interface size |
-| Column headers, Values, Gridlines and border | Text sizes, colours, alternating rows, lines |
+| Column headers, Values, Gridlines and border | Text sizes, colours, **active filter background**, alternating rows, lines |
 | Column layout | Frozen columns, fit and stretch, scroll or pages, combining rows, **Remember each reader's layout**, **Reader layout name** |
 | Filters and search | Filter row, sending filters to the report, search box, chips, counts, number filter type |
 | Totals and grouping | Totals row and label, group by, start collapsed |
 | Interactions | **Row click filters the report**, **Export Excel button**, Export CSV, Copy rows, the `{ }` panel, load all rows |
-| Specific column | Per column: filter, total, alignment, number format, data bar, conditional colour, **icons (sets, from a field, or rules; left, right or icon only)**, **background and text rules**, colour and link from a field, **wrap values**, width |
+| Specific column | Per column, in collapsible groups: filter, total, alignment, number format, data bar, conditional colour, **icons (sets, from a field, or rules; left, right or icon only)**, **background and text rules**, colour and link from a field, **wrap values**, width |
 
 ## Security
 
@@ -185,6 +193,7 @@ The demo is one page, **Live demo**, with the table on the whole canvas. Product
 ## Tested
 
 - **In Power BI Desktop 2.160, with real clicks:** row click on text, number, date and blank values, Ctrl+click and clearing, a native table, card, chart and second Sift Table following it, header filters together with row clicks, combined rows, bookmarks, save and reopen, word wrap and rules.
+- **1.2.1 in Power BI Desktop 2.160:** white header text on a dark header with a dark active filter fill; the Specific column groups open and close and show each column's settings.
 - **1.2.0 in Power BI Desktop 2.160:** filter row colours with a custom header and with the Night preset; icons from rules, from a shape name, from an emoji and from an SVG measure; left, right and icon only; the Format pane options for text and number columns.
 - **Outside Power BI:** the Excel file opened in Excel; reader layout against a simulated host.
 - **Not yet tested in the Power BI service:** reader layout, export, drillthrough and Power Apps. Please [open an issue](https://github.com/Mofaji/sift-table/issues) if something is off.
