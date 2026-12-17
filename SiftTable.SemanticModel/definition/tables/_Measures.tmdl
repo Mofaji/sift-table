@@ -36,7 +36,7 @@ table _Measures
 		formatString: 0.0%
 		lineageTag: ba157fa4-dcae-596c-8297-0c4e0a2ed7b7
 
-	/// Hex colour for the order's status, blank when more than one status is in context. The Sift Table colours its Status pills with it (Specific column > Colour from field); it is bound but hidden.
+	/// Hex colour for the order's status, blank when more than one status is in context. The Sift Table colours its Status pills with it (Specific column > Colour from field) from the Hidden fields well.
 	measure 'Status Colour' = SWITCH(SELECTEDVALUE(Orders[Status]), "Delivered", "#0F8F4F", "Shipped", "#3159C9", "Processing", "#B7791F", "Returned", "#D2453F", "Cancelled", "#7D8C84")
 		lineageTag: 05030588-0e4b-5835-808a-e29d0383e11e
 

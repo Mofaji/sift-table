@@ -4,12 +4,13 @@ A Power BI custom visual: a table with a filter under every column header.
 
 Pick values in a header, or click a row, and Sift Table sends a real report filter to Power BI, the way a slicer does. Other visuals on the page follow it, and bookmarks capture it.
 
-**Current version: 1.2.1** · [Download SiftTable.pbiviz](SiftTable.pbiviz) · [Releases](https://github.com/Mofaji/sift-table/releases)
+**Current version: 1.3.0** · [Download SiftTable.pbiviz](SiftTable.pbiviz) · [Releases](https://github.com/Mofaji/sift-table/releases)
 
 ![Sift Table with the Region filter open under its header](images/header-filters.png)
 
 ## Contents
 
+- [What is new in 1.3.0](#what-is-new-in-130)
 - [What is new in 1.2.1](#what-is-new-in-121)
 - [What is new in 1.2.0](#what-is-new-in-120)
 - [What is new in 1.1.0](#what-is-new-in-110)
@@ -22,7 +23,43 @@ Pick values in a header, or click a row, and Sift Table sends a real report filt
 - [Good to know](#good-to-know)
 - [Tested](#tested)
 
-## What is new in 1.2.1
+## What is new in 1.3.0
+
+Seven requests from one reader's list, all in this release.
+
+![Left: a dark table styled from Style JSON, with filter icons in the headers and Region = North on. Right: a cream table with the filters above the headers, links from hidden fields and no status bar, following the North filter](images/v130.png)
+
+- **Save a table's style as text.** Open the `{ }` panel in edit mode and select **Copy style**. You get every setting of that table as JSON, columns included. Paste it into **Style > Style JSON** on another Sift Table, or save it as a `.json` file and edit it in VS Code. Settings in the Format pane win over the JSON, so you can still adjust one table.
+- **Hide the "…" in the headers.** **Column headers > Options button (…)**: Always, On hover, or Off (right-click). With Off, right-click a header (or press Shift+F10) to open its menu.
+- **Choose where the filters sit.** **Filters and search > Filter position**: below the headers, above the headers, or as an icon in the top right corner of each header. The icon lights up when that column has a filter.
+- **Copy rows has no 20,000 row limit.** It copies every row loaded into the table. Select **Load more** first, or switch on **Interactions > Load all rows automatically**, to copy past 30,000.
+- **Hide the status bar.** **Totals and grouping > Status bar** hides the row count line under the table. The totals row was already a switch: **Totals and grouping > Show**.
+- **Table background.** **Values > Background**. Bands, lines, hover, selection, menus and popovers follow it. On a dark background the text turns white unless you set a text colour.
+- **Links without a link column.** A new **Hidden fields** well takes fields that a column uses but that are not shown: URLs, colours and icons. They are not columns and are not in the Columns menu. Or skip the field: **Specific column > Links > Link template** builds the address from the cell, such as `https://www.bing.com/search?q={value}`. `{value}` is the cell; `{Region}` is any field by name.
+
+![The { } panel in edit mode: the filter Power BI receives, then the table's style as JSON with Copy style](images/style-json.png)
+
+### Style JSON
+
+```json
+{
+  "header":  { "color": "#FFFFFF", "background": "#1F4E9A", "menuButton": "off" },
+  "values":  { "background": "#101820", "color": "#E8EEF5", "fontSize": 10 },
+  "filters": { "filterPosition": "corner" },
+  "columns": { "Revenue": { "dataBar": true, "format": "whole" } }
+}
+```
+
+- The keys are the Format pane's cards and settings. `columns` is keyed by the column name.
+- Colours are hex codes. Anything the visual does not know is ignored. If the JSON cannot be read, a message says why and the table keeps its Format pane settings.
+- Order of precedence: the Format pane, then the report theme, then Style JSON, then the preset.
+- **For every Sift Table in the report at once**, put the settings in the report theme under `visualStyles` with the visual's id `siftTable37558C6455D74B6D80A77ABDBC28F82C`. A theme counts like the Format pane, so it wins over Style JSON.
+
+### Before you upgrade
+
+- Import the new file over the old visual. Your settings stay.
+- Helper fields you bound in **Columns** and hid still work. To tidy up, move them to **Hidden fields** and pick them again in **Specific column**.
+- A column in **Hidden fields** still splits rows, like any field in a table. Use a measure there, or a column with one value per row.
 
 - **Active filter background.** A filter cell with a filter on keeps the header text colour, but its fill came from the preset, so white header text on a pale fill could not be read. Set the fill in **Column headers > Active filter background**.
 - **Specific column is grouped.** After you pick a column in *Apply settings to*, its settings sit in collapsible groups: **Filter, total and layout**, **Number format and data bar** (number columns), **Icons**, **Colours** and **Links**.
@@ -93,7 +130,7 @@ In Power BI's own **Export data** dialog, *Data with current layout* is greyed o
 
 1. Download [`SiftTable.pbiviz`](SiftTable.pbiviz).
 2. In Power BI Desktop, open the Visualizations pane, select **...** > **Import a visual from a file**, and pick the file.
-3. Add Sift Table to a page and drag columns and measures into **Columns**, left to right.
+3. Add Sift Table to a page and drag columns and measures into **Columns**, left to right. Fields that only feed a link, a colour or an icon go in **Hidden fields**.
 4. Shape it in the Format pane: **Style**, **Filters and search**, **Column layout**, **Totals and grouping**, **Interactions** and **Specific column**.
 
 ## Try the demo report
@@ -102,7 +139,7 @@ In Power BI's own **Export data** dialog, *Data with current layout* is greyed o
 2. Open `SiftTable.pbip` in a recent version of Power BI Desktop. The visual is already inside the report.
 3. Select **Refresh** once. The data is stored in the model, so there is no data source to connect.
 
-The demo is one page, **Live demo**, with the table on the whole canvas. Product opens a product page, Status is coloured by a measure, and Delivery Days shows traffic lights. To see row clicks at work, add a card or a chart to the page and click a row.
+The demo is one page, **Live demo**, with the table on the whole canvas. Product opens a product page and Status is coloured by a measure, both from **Hidden fields**. Delivery Days shows traffic lights. To see row clicks at work, add a card or a chart to the page and click a row.
 
 ## Features
 
@@ -144,26 +181,29 @@ The demo is one page, **Live demo**, with the table on the whole canvas. Product
 - **Custom icons** on any column: from a field (an SVG measure, a shape name with a colour, or an emoji) or from up to three rules. Left of the value, right of it, or icon only.
 - **Conditional rules** for background and text: equals, greater than, contains, starts with, is blank and more. Two rules each; the first match wins. A rule can look at this column or another one. Values read as `1000`, `75%`, `2026-03-01` or text.
 - **Colour from a field**: a measure returns a hex code such as `#0F8F4F`, shown as text colour, background or a pill. This works like fx **Field value**, on text columns too.
-- **Link from a field**: show one value and open another. A cell shows "@user" and opens the profile URL from a field you keep hidden.
+- **Link from a field**: show one value and open another. A cell shows "@user" and opens the profile URL from a field in **Hidden fields**.
+- **Link template**: build the address from the cell and other fields, such as `https://example.com/orders/{value}?region={Region}`. Values are URL-encoded.
 - **Wrap values**: long text runs over several lines and the row grows to fit.
 
 ### Style and output
 
 - Presets Mint, Slate, Paper, Night and High contrast. Follows Windows high-contrast mode.
+- **Table background**, with readable colours worked out from it.
+- **Style JSON**: a table's look as text you can copy, paste and edit.
 - **Interface size**: the toolbar, filters and menus follow the values text size, or a fixed 100–250%, so they stay readable on 4K canvases.
-- Export to **Excel** or CSV, and Copy rows. Each takes the selected rows, or every row the filters leave.
+- Export to **Excel** or CSV, and Copy rows. Each takes the selected rows, or every loaded row the filters leave.
 
 ## Format pane
 
 | Card | What you set |
 | --- | --- |
-| Style | Preset, accent, density, interface size |
-| Column headers, Values, Gridlines and border | Text sizes, colours, **active filter background**, alternating rows, lines |
+| Style | Preset, accent, density, **Style JSON**, interface size |
+| Column headers, Values, Gridlines and border | Text sizes, colours, **options button (always, on hover, off)**, active filter background, **table background**, alternating rows, lines |
 | Column layout | Frozen columns, fit and stretch, scroll or pages, combining rows, **Remember each reader's layout**, **Reader layout name** |
-| Filters and search | Filter row, sending filters to the report, search box, chips, counts, number filter type |
-| Totals and grouping | Totals row and label, group by, start collapsed |
+| Filters and search | Column filters and their **position (below, above, icon in the header)**, sending filters to the report, search box, chips, counts, number filter type |
+| Totals and grouping | Totals row and label, group by, start collapsed, **status bar** |
 | Interactions | **Row click filters the report**, **Export Excel button**, Export CSV, Copy rows, the `{ }` panel, load all rows |
-| Specific column | Per column, in collapsible groups: filter, total, alignment, number format, data bar, conditional colour, **icons (sets, from a field, or rules; left, right or icon only)**, **background and text rules**, colour and link from a field, **wrap values**, width |
+| Specific column | Per column, in collapsible groups: filter, total, alignment, number format, data bar, conditional colour, **icons (sets, from a field, or rules; left, right or icon only)**, **background and text rules**, colour and link from a field, **link template**, wrap values, width |
 
 ## Security
 
@@ -171,7 +211,7 @@ The demo is one page, **Live demo**, with the table on the whole canvas. Product
 - **Two optional privileges.** `ExportContent` is for Excel and CSV export. `LocalStorage` is for each reader's layout. If your Power BI admin switches either off, the rest of the visual still works.
 - **What is stored for a reader:** column names, widths, order, hidden columns, sort, grouping and frozen columns. No data values and no filters.
 - **No HTML injection.** The visual builds its DOM with `createElement` and `textContent` only: no `innerHTML`, `eval` or dynamic code.
-- **Links** open only `http://` and `https://` addresses, through Power BI's own `launchUrl`. **Colours** from a field must be hex codes; anything else is ignored. **Icons** from a field are drawn only from image data inside the value (`data:image/...`), a built-in shape name or a short symbol. Image addresses on the web are not loaded.
+- **Links** open only `http://` and `https://` addresses, through Power BI's own `launchUrl`. A link template URL-encodes every value it fills in, so a value cannot change the address outside its slot. **Colours** from a field must be hex codes; anything else is ignored. **Icons** from a field are drawn only from image data inside the value (`data:image/...`), a built-in shape name or a short symbol. Image addresses on the web are not loaded.
 - **Exports are safe to open in Excel.** In CSV and copied rows, text that starts like a formula (`=`, `+`, `-`, `@`) gets a leading `'`. In the Excel file it is stored as text, which Excel does not evaluate.
 
 ## Good to know
@@ -183,7 +223,8 @@ The demo is one page, **Live demo**, with the table on the whole canvas. Product
 - A table with a single Yes/No column restores a bookmarked row selection as a header filter. The report is filtered the same way.
 - **Reader layout** needs a signed-in reader and the tenant setting for custom visual local storage. It lives in that browser, Power BI removes it 29 days after the last change, and it does not apply to PDF or PowerPoint export. Without it, a reader's changes last for the visit. Two tables with the same columns share a layout unless you give them different names in **Reader layout name**.
 - Cells follow the model's format, so a `$#,0` column shows each row rounded. The totals row, Copy rows and both exports use the exact values, so a SUM in Excel matches the totals row.
-- Exports cover the rows loaded into the table, up to Power BI's 30 MB limit.
+- Exports and Copy rows cover the rows loaded into the table. Exports stop at Power BI's 30 MB limit.
+- Style JSON is stored in the report like any other setting. Format pane settings and the report theme win over it.
 - Power BI's own *Export data > Data with current layout* is not available for custom visuals. The Excel button in the toolbar is the current-layout export.
 - Set **Total** to None for rates and percentages. A row average is not the rate of the total, so the demo leaves Margin % without one.
 - A date column needs the Date or Date/Time data type to get the date filter. With auto date/time on, pick the plain field, not **Date Hierarchy**.
@@ -193,6 +234,7 @@ The demo is one page, **Live demo**, with the table on the whole canvas. Product
 ## Tested
 
 - **In Power BI Desktop 2.160, with real clicks:** row click on text, number, date and blank values, Ctrl+click and clearing, a native table, card, chart and second Sift Table following it, header filters together with row clicks, combined rows, bookmarks, save and reopen, word wrap and rules.
+- **1.3.0 in Power BI Desktop 2.160, with real clicks:** Style JSON on a dark table and Copy style to the Windows clipboard; options button off, on hover and right-click; filters above the headers and as header icons, with a header icon filtering a second table; status bar off; a cream table background; links from a hidden field and from a template; Copy rows with 50,000 rows; a report theme styling every Sift Table; the demo report with its helpers in Hidden fields.
 - **1.2.1 in Power BI Desktop 2.160:** white header text on a dark header with a dark active filter fill; the Specific column groups open and close and show each column's settings.
 - **1.2.0 in Power BI Desktop 2.160:** filter row colours with a custom header and with the Night preset; icons from rules, from a shape name, from an emoji and from an SVG measure; left, right and icon only; the Format pane options for text and number columns.
 - **Outside Power BI:** the Excel file opened in Excel; reader layout against a simulated host.

@@ -196,7 +196,11 @@
               },
               "queryRef": "_Measures.Gross Profit",
               "nativeQueryRef": "Gross Profit"
-            },
+            }
+          ]
+        },
+        "extras": {
+          "projections": [
             {
               "field": {
                 "Column": {
@@ -311,13 +315,6 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
-                }
-              }
-            },
-            "hidden": {
-              "expr": {
-                "Literal": {
-                  "Value": "'[\"Orders.Product Page\", \"_Measures.Status Colour\"]'"
                 }
               }
             }
