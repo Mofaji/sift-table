@@ -4,12 +4,13 @@ A Power BI custom visual: a table with a filter under every column header.
 
 Pick values in a header, or click a row, and Sift Table sends a real report filter to Power BI, the way a slicer does. Other visuals on the page follow it, and bookmarks capture it.
 
-**Current version: 1.4.0** · [Download SiftTable.pbiviz](SiftTable.pbiviz) · [Releases](https://github.com/Mofaji/sift-table/releases)
+**Current version: 1.4.1** · [Download SiftTable.pbiviz](SiftTable.pbiviz) · [Releases](https://github.com/Mofaji/sift-table/releases)
 
 ![Sift Table with the Region filter open under its header](images/header-filters.png)
 
 ## Contents
 
+- [What is new in 1.4.1](#what-is-new-in-141)
 - [What is new in 1.4.0](#what-is-new-in-140)
 - [What is new in 1.3.0](#what-is-new-in-130)
 - [What is new in 1.2.1](#what-is-new-in-121)
@@ -23,6 +24,12 @@ Pick values in a header, or click a row, and Sift Table sends a real report filt
 - [Security](#security)
 - [Good to know](#good-to-know)
 - [Tested](#tested)
+
+## What is new in 1.4.1
+
+- **Fixed: selecting a row no longer scrolls the table back to the top** ([#1](https://github.com/Mofaji/sift-table/issues/1)). In virtual scroll, every update from Power BI (a row click causes one) reset the scroll position. The table now stays where it was, so the row you clicked stays in view. Clearing the selection keeps the position too.
+
+Import the new file over the old visual. Your settings stay.
 
 ## What is new in 1.4.0
 
@@ -286,6 +293,7 @@ The demo is one page, **Live demo**, with the table on the whole canvas. Product
 ## Tested
 
 - **In Power BI Desktop 2.160, with real clicks:** row click on text, number, date and blank values, Ctrl+click and clearing, a native table, card, chart and second Sift Table following it, header filters together with row clicks, combined rows, bookmarks, save and reopen, word wrap and rules.
+- **1.4.1 in Power BI Desktop 2.160, with real clicks:** on the Live demo page, scrolled about 9,000 px down, selecting and then clearing a row kept the scroll position.
 - **1.4.0 in Power BI Desktop 2.160, with real clicks, checked against cards on the same page:** Region contains / does not contain a text (543 + 657 = 1,200 orders); Order Date last 12 months; Revenue top 25 and bottom 10; the filter icon after the header text; a ratio total that matches a DIVIDE measure card, also after a filter; Style JSON overriding the pane, per column too; blank text, red bracketed negatives, suffix, date format, two-line notes, header tooltip, whole-row colour; collapse and expand all groups; arrow keys and Ctrl+C to the Windows clipboard.
 - **1.3.0 in Power BI Desktop 2.160, with real clicks:** Style JSON on a dark table and Copy style to the Windows clipboard; options button off, on hover and right-click; filters above the headers and as header icons, with a header icon filtering a second table; status bar off; a cream table background; links from a hidden field and from a template; Copy rows with 50,000 rows; a report theme styling every Sift Table; the demo report with its helpers in Hidden fields.
 - **1.2.1 in Power BI Desktop 2.160:** white header text on a dark header with a dark active filter fill; the Specific column groups open and close and show each column's settings.
