@@ -4,12 +4,13 @@ A Power BI custom visual: a table with a filter under every column header.
 
 Pick values in a header, or click a row, and Sift Table sends a real report filter to Power BI, the way a slicer does. Other visuals on the page follow it, and bookmarks capture it.
 
-**Current version: 1.3.0** · [Download SiftTable.pbiviz](SiftTable.pbiviz) · [Releases](https://github.com/Mofaji/sift-table/releases)
+**Current version: 1.4.0** · [Download SiftTable.pbiviz](SiftTable.pbiviz) · [Releases](https://github.com/Mofaji/sift-table/releases)
 
 ![Sift Table with the Region filter open under its header](images/header-filters.png)
 
 ## Contents
 
+- [What is new in 1.4.0](#what-is-new-in-140)
 - [What is new in 1.3.0](#what-is-new-in-130)
 - [What is new in 1.2.1](#what-is-new-in-121)
 - [What is new in 1.2.0](#what-is-new-in-120)
@@ -22,6 +23,49 @@ Pick values in a header, or click a row, and Sift Table sends a real report filt
 - [Security](#security)
 - [Good to know](#good-to-know)
 - [Tested](#tested)
+
+## What is new in 1.4.0
+
+New options for filters, totals and cells. Nothing changes in an existing table until you switch an option on.
+
+![A Sift Table with a blue header from Style JSON, North rows tinted across the whole row, blank couriers shown as "not shipped", units with a " pcs" suffix, negatives red in brackets, a two-line note column, and a ratio total of 44% that matches the Gross Margin % card](images/v140-format.png)
+
+### Filters
+
+- **Text conditions.** In a text column's filter, choose **Contains**, **Starts with** or **Does not contain**, type the text and press Enter. Like a ticked value, the condition filters the report.
+- **Rolling dates.** In a date column's filter, set **Last 6 months** (or days, weeks or years) and select **Apply**. The filter ends today and moves with the date, so a saved report always shows the last 6 months. Bookmarks keep it.
+- **Top / bottom N.** In a number column's filter, choose **Top** or **Bottom**, type N and select **Apply**. The Nth value becomes the edge of an ordinary range filter, so ties are included.
+- **Filter icon after the header text.** **Filters and search > Filter position > Icon after the text** puts the filter icon right after each column name.
+
+![Region filter with "Contains th" typed, Order Date on "last 6 months"; the Order Count card follows both](images/v140-text.png)
+
+![The Order Date filter with the rolling row "Last 6 months" lit, up to today](images/v140-rolling.png)
+
+### Totals and grouping
+
+- **Ratio total.** **Specific column > Total > Ratio of two columns**, then pick the top and bottom fields in the two pickers that appear, for example Gross Profit over Revenue. The total is sum(top) / sum(bottom) over the rows it covers: the rate of the total, the way a DIVIDE measure totals, not an average of the row rates. Groups get the same ratio. The two fields can sit in **Hidden fields**.
+- **Totals row at the top.** **Totals and grouping > Totals row at the top** keeps the totals right under the headers.
+- **Expand all / Collapse all groups.** Both are in the header menu (…) while rows are grouped.
+
+### Cells
+
+- **Blank cells.** **Specific column > Blank cells show**: a dash (default), nothing, *(Blank)*, or your own text such as "not shipped".
+- **Negative numbers.** **Specific column > Negative numbers**: -1,234, red, (1,234) or red (1,234). The totals row follows.
+- **Prefix and suffix.** Text before or after a number, such as `~` or ` pcs`. Copy rows and the exports keep the plain number.
+- **Date format.** Per date column: the model's format, 03 Jan 2025, 2025-01-03, 03/01/2025, 01/03/2025 or Jan 2025.
+- **Max lines.** With **Wrap values** on, stop a long text after N lines. The full text is in the cell's tooltip.
+- **Header tooltip.** **Specific column > Header tooltip** explains a column when you hover over its name. The name gets a dotted underline.
+- **Colour the whole row.** On a background rule, **Colour the whole row** paints the entire row when the rule matches. Rules and colours set on other columns still win, and red negatives stay red.
+
+### Style and keyboard
+
+- **Style JSON overrides Format pane.** By default the Format pane wins over Style JSON. Switch on **Style > Style JSON overrides Format pane** to make the JSON win, columns included. Useful when one JSON should restyle a table whose pane settings you do not want to reset one by one.
+- **Keyboard.** Click into the table, then use the arrow keys, Page Up / Page Down, Home and End to move a row focus. **Ctrl+C** copies the selected rows, or the focused row when none is selected.
+
+### Before you upgrade
+
+- Import the new file over the old visual. Your settings stay, and every new option starts off.
+- Why Ratio and not the measure's own total: Power BI gives custom table visuals no engine totals, so Sift Table cannot ask the model for a measure's total. Ratio works out the same rate of the total from two fields in the table.
 
 ## What is new in 1.3.0
 
@@ -60,6 +104,8 @@ Seven requests from one reader's list, all in this release.
 - Import the new file over the old visual. Your settings stay.
 - Helper fields you bound in **Columns** and hid still work. To tidy up, move them to **Hidden fields** and pick them again in **Specific column**.
 - A column in **Hidden fields** still splits rows, like any field in a table. Use a measure there, or a column with one value per row.
+
+## What is new in 1.2.1
 
 - **Active filter background.** A filter cell with a filter on keeps the header text colour, but its fill came from the preset, so white header text on a pale fill could not be read. Set the fill in **Column headers > Active filter background**.
 - **Specific column is grouped.** After you pick a column in *Apply settings to*, its settings sit in collapsible groups: **Filter, total and layout**, **Number format and data bar** (number columns), **Icons**, **Colours** and **Links**.
@@ -156,9 +202,9 @@ The demo is one page, **Live demo**, with the table on the whole canvas. Product
 
 | Column type | Filter under the header |
 | --- | --- |
-| Text | Searchable value list with counts, Select shown, Invert and (Blank). Values with no rows left under the other filters drop out of the list, like Excel; one click brings them back |
-| Number | Min / max, drag across a histogram, Above average, Top 10%, Bottom 10%, or a value list |
-| Date | From / to, presets anchored on the latest date in the data (Last 7 / 30 days, This month, This quarter, YTD, Last year), a month strip you can drag across |
+| Text | Searchable value list with counts, Select shown, Invert and (Blank). Values with no rows left under the other filters drop out of the list, like Excel; one click brings them back. **Contains, Starts with or Does not contain** a text |
+| Number | Min / max, drag across a histogram, Above average, Top 10%, Bottom 10%, **Top / bottom N**, or a value list |
+| Date | From / to, presets anchored on the latest date in the data (Last 7 / 30 days, This month, This quarter, YTD, Last year), a month strip you can drag across, and a **rolling** last N days, weeks, months or years up to today |
 
 - A filter on a model column becomes a report filter. A filter on a measure, and the search box, narrow this table only.
 - Choose per column in **Specific column > Filter**: Report, This table only, or Off.
@@ -171,7 +217,8 @@ The demo is one page, **Live demo**, with the table on the whole canvas. Product
 - Sort, resize (double-click to fit), move, freeze and hide columns.
 - **Each reader keeps their own layout** in reading view. An author's changes in edit mode are saved in the report and are everyone's starting point.
 - Hiding a column combines rows on the visible ones, the way the native table regroups when a field is removed. The totals row stays exact. A measure re-totalled outside the model is marked `≈`. Switch it off in **Column layout**.
-- Group rows with subtotals. Totals row with Sum, Average, Min, Max, Count, Count distinct or None per column.
+- Group rows with subtotals; expand or collapse all groups from the header menu. Totals row at the bottom or the top, with Sum, Average, Min, Max, Count, Count distinct, **Ratio of two columns** or None per column.
+- Keyboard: arrow keys, Page Up / Page Down, Home and End move a row focus; Ctrl+C copies.
 - Virtual scrolling or pages. 30,000 rows per load, with Load more or loading everything automatically. Search, sort order and value lists are worked out once per data load, so large tables stay responsive.
 
 ### Cells
@@ -183,7 +230,9 @@ The demo is one page, **Live demo**, with the table on the whole canvas. Product
 - **Colour from a field**: a measure returns a hex code such as `#0F8F4F`, shown as text colour, background or a pill. This works like fx **Field value**, on text columns too.
 - **Link from a field**: show one value and open another. A cell shows "@user" and opens the profile URL from a field in **Hidden fields**.
 - **Link template**: build the address from the cell and other fields, such as `https://example.com/orders/{value}?region={Region}`. Values are URL-encoded.
-- **Wrap values**: long text runs over several lines and the row grows to fit.
+- **Wrap values**: long text runs over several lines and the row grows to fit, up to a maximum number of lines if you set one.
+- **Blank cells** as a dash, nothing, *(Blank)* or your own text. **Negative numbers** in red and / or brackets. **Prefix and suffix** on numbers. A **date format** per column. **Header tooltips**.
+- A background rule can **colour the whole row**.
 
 ### Style and output
 
@@ -197,13 +246,13 @@ The demo is one page, **Live demo**, with the table on the whole canvas. Product
 
 | Card | What you set |
 | --- | --- |
-| Style | Preset, accent, density, **Style JSON**, interface size |
+| Style | Preset, accent, density, **Style JSON**, **Style JSON overrides Format pane**, interface size |
 | Column headers, Values, Gridlines and border | Text sizes, colours, **options button (always, on hover, off)**, active filter background, **table background**, alternating rows, lines |
 | Column layout | Frozen columns, fit and stretch, scroll or pages, combining rows, **Remember each reader's layout**, **Reader layout name** |
-| Filters and search | Column filters and their **position (below, above, icon in the header)**, sending filters to the report, search box, chips, counts, number filter type |
-| Totals and grouping | Totals row and label, group by, start collapsed, **status bar** |
+| Filters and search | Column filters and their **position (below, above, icon in the header corner, icon after the text)**, sending filters to the report, search box, chips, counts, number filter type |
+| Totals and grouping | Totals row and label, group by, start collapsed, **totals row at the top**, **status bar** |
 | Interactions | **Row click filters the report**, **Export Excel button**, Export CSV, Copy rows, the `{ }` panel, load all rows |
-| Specific column | Per column, in collapsible groups: filter, total, alignment, number format, data bar, conditional colour, **icons (sets, from a field, or rules; left, right or icon only)**, **background and text rules**, colour and link from a field, **link template**, wrap values, width |
+| Specific column | Per column, in collapsible groups: filter, total, alignment, number format, data bar, conditional colour, **icons (sets, from a field, or rules; left, right or icon only)**, **background and text rules**, colour and link from a field, **link template**, wrap values and **max lines**, width, **ratio total**, **blank cells**, **negative numbers**, **prefix / suffix**, **date format**, **header tooltip**, **colour the whole row** |
 
 ## Security
 
@@ -224,9 +273,12 @@ The demo is one page, **Live demo**, with the table on the whole canvas. Product
 - **Reader layout** needs a signed-in reader and the tenant setting for custom visual local storage. It lives in that browser, Power BI removes it 29 days after the last change, and it does not apply to PDF or PowerPoint export. Without it, a reader's changes last for the visit. Two tables with the same columns share a layout unless you give them different names in **Reader layout name**.
 - Cells follow the model's format, so a `$#,0` column shows each row rounded. The totals row, Copy rows and both exports use the exact values, so a SUM in Excel matches the totals row.
 - Exports and Copy rows cover the rows loaded into the table. Exports stop at Power BI's 30 MB limit.
-- Style JSON is stored in the report like any other setting. Format pane settings and the report theme win over it.
+- Style JSON is stored in the report like any other setting. Format pane settings and the report theme win over it, unless **Style JSON overrides Format pane** is on.
+- A **rolling** date filter counts back from today. The date presets (Last 7 days and so on) count back from the latest date in the data.
+- **Top / bottom N** sends a range filter from the Nth value, so equal values at the edge are all kept and other visuals get the same rows.
+- A **text condition** is a report filter on that column, like ticked values. It matches without regard to case.
 - Power BI's own *Export data > Data with current layout* is not available for custom visuals. The Excel button in the toolbar is the current-layout export.
-- Set **Total** to None for rates and percentages. A row average is not the rate of the total, so the demo leaves Margin % without one.
+- For rates and percentages, set **Total** to **Ratio of two columns** (for example Gross Profit over Revenue) or None. A row average is not the rate of the total.
 - A date column needs the Date or Date/Time data type to get the date filter. With auto date/time on, pick the plain field, not **Date Hierarchy**.
 - The Power Apps visual takes at most 1,000 records from Power BI.
 - Some organisations block custom visuals that do not come from AppSource. That is an admin setting in the Power BI tenant.
@@ -234,6 +286,7 @@ The demo is one page, **Live demo**, with the table on the whole canvas. Product
 ## Tested
 
 - **In Power BI Desktop 2.160, with real clicks:** row click on text, number, date and blank values, Ctrl+click and clearing, a native table, card, chart and second Sift Table following it, header filters together with row clicks, combined rows, bookmarks, save and reopen, word wrap and rules.
+- **1.4.0 in Power BI Desktop 2.160, with real clicks, checked against cards on the same page:** Region contains / does not contain a text (543 + 657 = 1,200 orders); Order Date last 12 months; Revenue top 25 and bottom 10; the filter icon after the header text; a ratio total that matches a DIVIDE measure card, also after a filter; Style JSON overriding the pane, per column too; blank text, red bracketed negatives, suffix, date format, two-line notes, header tooltip, whole-row colour; collapse and expand all groups; arrow keys and Ctrl+C to the Windows clipboard.
 - **1.3.0 in Power BI Desktop 2.160, with real clicks:** Style JSON on a dark table and Copy style to the Windows clipboard; options button off, on hover and right-click; filters above the headers and as header icons, with a header icon filtering a second table; status bar off; a cream table background; links from a hidden field and from a template; Copy rows with 50,000 rows; a report theme styling every Sift Table; the demo report with its helpers in Hidden fields.
 - **1.2.1 in Power BI Desktop 2.160:** white header text on a dark header with a dark active filter fill; the Specific column groups open and close and show each column's settings.
 - **1.2.0 in Power BI Desktop 2.160:** filter row colours with a custom header and with the Night preset; icons from rules, from a shape name, from an emoji and from an SVG measure; left, right and icon only; the Format pane options for text and number columns.
