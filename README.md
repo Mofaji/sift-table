@@ -4,12 +4,13 @@ A Power BI custom visual: a table with a filter under every column header.
 
 Pick values in a header, or click a row, and Sift Table sends a real report filter to Power BI, the way a slicer does. Other visuals on the page follow it, and bookmarks capture it.
 
-**Current version: 1.4.1** · [Download SiftTable.pbiviz](SiftTable.pbiviz) · [Releases](https://github.com/Mofaji/sift-table/releases)
+**Current version: 1.4.2** · [Download SiftTable.pbiviz](SiftTable.pbiviz) · [Releases](https://github.com/Mofaji/sift-table/releases)
 
 ![Sift Table with the Region filter open under its header](images/header-filters.png)
 
 ## Contents
 
+- [What is new in 1.4.2](#what-is-new-in-142)
 - [What is new in 1.4.1](#what-is-new-in-141)
 - [What is new in 1.4.0](#what-is-new-in-140)
 - [What is new in 1.3.0](#what-is-new-in-130)
@@ -24,6 +25,16 @@ Pick values in a header, or click a row, and Sift Table sends a real report filt
 - [Security](#security)
 - [Good to know](#good-to-know)
 - [Tested](#tested)
+
+## What is new in 1.4.2
+
+- **Select rows without filtering the report** ([#2](https://github.com/Mofaji/sift-table/issues/2)). With **Interactions > Row click filters the report** off, a click used to do nothing, so Copy rows always copied every row. Now a click selects the row inside the table. Ctrl+click adds rows, and the selected rows show the highlight, a dashed **Selected** chip, **Clear all** and the status bar count. **Copy rows**, **Export CSV**, **Export to Excel** and Ctrl+C take only those rows. Nothing goes to the report, so the other visuals do not reload.
+- New switch: **Interactions > Row click selects rows when it does not filter**, on by default. Switch it off to get the 1.4.1 behaviour back, where a click does nothing.
+- If you switch **Row click filters the report** off while rows are selected, the rows stay selected in the table and their filter leaves the report.
+
+![Row click filters the report is off: two rows selected, a dashed "Selected 2 rows" chip, "1 on this table only" in the status bar, and the Total Revenue card unchanged at $286K](images/v142-local-select.png)
+
+Import the new file over the old visual. Your settings stay.
 
 ## What is new in 1.4.1
 
@@ -203,6 +214,7 @@ The demo is one page, **Live demo**, with the table on the whole canvas. Product
 - **Click a row** to filter every other visual by it. **Ctrl+click** adds rows. Click the row again, or the x on the **Selected** chip, to clear.
 - The filter uses every model column in the table, so it means that exact row. When hidden columns are combined away, it uses the columns you see.
 - Bookmarks and the saved report bring the selection back.
+- With **Row click filters the report** off, a click selects the row in the table only (dashed chip). Copy rows and both exports take the selected rows. Switch off **Row click selects rows when it does not filter** too to make clicks do nothing.
 - A second Sift Table on the page follows it too, and so do visuals such as Power Apps that take their rows from Power BI.
 
 ### Filters
@@ -258,7 +270,7 @@ The demo is one page, **Live demo**, with the table on the whole canvas. Product
 | Column layout | Frozen columns, fit and stretch, scroll or pages, combining rows, **Remember each reader's layout**, **Reader layout name** |
 | Filters and search | Column filters and their **position (below, above, icon in the header corner, icon after the text)**, sending filters to the report, search box, chips, counts, number filter type |
 | Totals and grouping | Totals row and label, group by, start collapsed, **totals row at the top**, **status bar** |
-| Interactions | **Row click filters the report**, **Export Excel button**, Export CSV, Copy rows, the `{ }` panel, load all rows |
+| Interactions | **Row click filters the report**, **Row click selects rows when it does not filter**, **Export Excel button**, Export CSV, Copy rows, the `{ }` panel, load all rows |
 | Specific column | Per column, in collapsible groups: filter, total, alignment, number format, data bar, conditional colour, **icons (sets, from a field, or rules; left, right or icon only)**, **background and text rules**, colour and link from a field, **link template**, wrap values and **max lines**, width, **ratio total**, **blank cells**, **negative numbers**, **prefix / suffix**, **date format**, **header tooltip**, **colour the whole row** |
 
 ## Security
@@ -293,6 +305,7 @@ The demo is one page, **Live demo**, with the table on the whole canvas. Product
 ## Tested
 
 - **In Power BI Desktop 2.160, with real clicks:** row click on text, number, date and blank values, Ctrl+click and clearing, a native table, card, chart and second Sift Table following it, header filters together with row clicks, combined rows, bookmarks, save and reopen, word wrap and rules.
+- **1.4.2 in Power BI Desktop, with real clicks, checked against a card on the same page:** with Row click filters the report off, a click and a Ctrl+click selected two rows; the Total Revenue card did not change; the chip was dashed and the status bar said *1 on this table only*; Copy rows put those 2 rows on the Windows clipboard; Clear all brought back all 1,200 rows. In a test host: switching the option off while rows were selected took their filter out of the report; with both options off, or in a read-only host, a click did nothing.
 - **1.4.1 in Power BI Desktop 2.160, with real clicks:** on the Live demo page, scrolled about 9,000 px down, selecting and then clearing a row kept the scroll position.
 - **1.4.0 in Power BI Desktop 2.160, with real clicks, checked against cards on the same page:** Region contains / does not contain a text (543 + 657 = 1,200 orders); Order Date last 12 months; Revenue top 25 and bottom 10; the filter icon after the header text; a ratio total that matches a DIVIDE measure card, also after a filter; Style JSON overriding the pane, per column too; blank text, red bracketed negatives, suffix, date format, two-line notes, header tooltip, whole-row colour; collapse and expand all groups; arrow keys and Ctrl+C to the Windows clipboard.
 - **1.3.0 in Power BI Desktop 2.160, with real clicks:** Style JSON on a dark table and Copy style to the Windows clipboard; options button off, on hover and right-click; filters above the headers and as header icons, with a header icon filtering a second table; status bar off; a cream table background; links from a hidden field and from a template; Copy rows with 50,000 rows; a report theme styling every Sift Table; the demo report with its helpers in Hidden fields.
