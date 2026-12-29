@@ -4,12 +4,13 @@ A Power BI custom visual: a table with a filter under every column header.
 
 Pick values in a header, or click a row, and Sift Table sends a real report filter to Power BI, the way a slicer does. Other visuals on the page follow it, and bookmarks capture it.
 
-**Current version: 1.4.2** · [Download SiftTable.pbiviz](SiftTable.pbiviz) · [Releases](https://github.com/Mofaji/sift-table/releases)
+**Current version: 1.4.3** · [Download SiftTable.pbiviz](SiftTable.pbiviz) · [Releases](https://github.com/Mofaji/sift-table/releases)
 
 ![Sift Table with the Region filter open under its header](images/header-filters.png)
 
 ## Contents
 
+- [What is new in 1.4.3](#what-is-new-in-143)
 - [What is new in 1.4.2](#what-is-new-in-142)
 - [What is new in 1.4.1](#what-is-new-in-141)
 - [What is new in 1.4.0](#what-is-new-in-140)
@@ -25,6 +26,12 @@ Pick values in a header, or click a row, and Sift Table sends a real report filt
 - [Security](#security)
 - [Good to know](#good-to-know)
 - [Tested](#tested)
+
+## What is new in 1.4.3
+
+- **Fixed: a measure that returns text such as `2026-01` no longer shows as 2,026** ([#3](https://github.com/Mofaji/sift-table/issues/3)). Power BI can label a measure as a number when one branch returns text and another returns a number. Sift Table now checks the values too: if a measure contains text that is not a number, the column shows as text, with a value list filter instead of a range. Measures that return only numbers stay numbers.
+
+Import the new file over the old visual. Your settings stay.
 
 ## What is new in 1.4.2
 
@@ -305,6 +312,7 @@ The demo is one page, **Live demo**, with the table on the whole canvas. Product
 ## Tested
 
 - **In Power BI Desktop 2.160, with real clicks:** row click on text, number, date and blank values, Ctrl+click and clearing, a native table, card, chart and second Sift Table following it, header filters together with row clicks, combined rows, bookmarks, save and reopen, word wrap and rules.
+- **1.4.3 in Power BI Desktop:** a measure returning `yyyy-MM` text in one branch and a number in another showed 2,025 with a range filter in 1.4.2, and shows 2025-01 with a value list in 1.4.3. In a test host: measures that return only numbers keep their number format and range filter.
 - **1.4.2 in Power BI Desktop, with real clicks, checked against a card on the same page:** with Row click filters the report off, a click and a Ctrl+click selected two rows; the Total Revenue card did not change; the chip was dashed and the status bar said *1 on this table only*; Copy rows put those 2 rows on the Windows clipboard; Clear all brought back all 1,200 rows. In a test host: switching the option off while rows were selected took their filter out of the report; with both options off, or in a read-only host, a click did nothing.
 - **1.4.1 in Power BI Desktop 2.160, with real clicks:** on the Live demo page, scrolled about 9,000 px down, selecting and then clearing a row kept the scroll position.
 - **1.4.0 in Power BI Desktop 2.160, with real clicks, checked against cards on the same page:** Region contains / does not contain a text (543 + 657 = 1,200 orders); Order Date last 12 months; Revenue top 25 and bottom 10; the filter icon after the header text; a ratio total that matches a DIVIDE measure card, also after a filter; Style JSON overriding the pane, per column too; blank text, red bracketed negatives, suffix, date format, two-line notes, header tooltip, whole-row colour; collapse and expand all groups; arrow keys and Ctrl+C to the Windows clipboard.
